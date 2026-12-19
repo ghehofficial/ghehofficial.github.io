@@ -3,261 +3,454 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerald Magnata – Full-Stack Developer &amp; Technical Lead</title>
-<meta name="description" content="Full-stack developer and Technical Lead with 6+ years of building production web apps, business systems and AI features.">
-<meta property="og:title" content="Gerald Magnata – Full-Stack Developer &amp; Technical Lead">
-<meta property="og:description" content="Production web apps, business systems and AI features. Live demos inside.">
+<title>Gerald Magnata – Engineering Leader</title>
+<meta name="description" content="Engineering leader and Technical Lead. I build the teams, delivery systems and products that ship: architecture, standards, AI-native engineering and 4 live products.">
+<meta property="og:title" content="Gerald Magnata – Engineering Leader">
+<meta property="og:description" content="Architecture, delivery, standards and AI-native engineering. 4 live products, built and run.">
 <meta property="og:image" content="https://ghehofficial.github.io/img/doclys-dashboard.jpg">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0b2447">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --bg: #f8fafc;
-    --card: #fff; --accent: #2563eb; --accent-soft: #eff6ff;
+    --ink: #0b2447; --navy: #163a6e; --blue: #2a63b0; --teal: #2ee6c8; --teal-deep: #14b8a6;
+    --fg: #0f2547; --muted: #5b6b85; --line: #e3e9f2; --bg: #ffffff; --soft: #f5f8fc; --card: #fff;
+    --radius: 18px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: var(--ink); background: var(--bg);
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  body { margin: 0; font: 16px/1.65 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .grad { background: linear-gradient(90deg, var(--teal), #7cc4ff 55%, #ffffff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-dark { background: linear-gradient(90deg, var(--blue), var(--ink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  header.top { position: sticky; top: 0; z-index: 10; background: rgba(248,250,252,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
-  .brand { font-weight: 700; color: var(--ink); white-space: nowrap; }
-  nav { display: flex; gap: 16px; overflow-x: auto; font-size: 14px; }
-  nav a { color: var(--muted); white-space: nowrap; }
+  /* Header */
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .top.scrolled { background: rgba(11,36,71,.82); backdrop-filter: blur(14px); border-color: rgba(255,255,255,.08); box-shadow: 0 8px 30px rgba(3,12,30,.25); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; letter-spacing: -.01em; }
+  .mono { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--ink); background: linear-gradient(135deg, var(--teal), #8fd3ff); box-shadow: 0 6px 18px rgba(46,230,200,.35); }
+  .links { display: none; gap: 28px; font-size: 14px; color: rgba(255,255,255,.72); }
+  .links a:hover { color: #fff; }
+  .cta-sm { display: none; height: 38px; padding: 0 16px; border-radius: 10px; align-items: center; font-size: 14px; font-weight: 600; background: var(--teal); color: var(--ink); transition: transform .2s, box-shadow .2s; }
+  .cta-sm:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(46,230,200,.4); }
+  .burger { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform .3s, background .3s; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .menu-open .burger span { background: transparent; }
+  .menu-open .burger span::before { transform: translateY(6px) rotate(45deg); }
+  .menu-open .burger span::after { transform: translateY(-6px) rotate(-45deg); }
+  .drawer { position: fixed; inset: 64px 0 auto; z-index: 49; background: rgba(11,36,71,.97); backdrop-filter: blur(14px); padding: 8px 20px 20px; display: grid; gap: 4px; transform: translateY(-12px); opacity: 0; pointer-events: none; transition: .25s; }
+  .menu-open .drawer { transform: none; opacity: 1; pointer-events: auto; }
+  .drawer a { color: #fff; height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; font-weight: 500; }
+  .drawer a:hover { background: rgba(255,255,255,.06); }
 
-  .hero { padding: 56px 0 40px; }
-  .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em; }
-  .hero .role { font-size: 18px; color: var(--accent); font-weight: 600; margin: 0 0 16px; }
-  .hero p.lead { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 0 24px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--ink); color: #fff; }
-  .btn.ghost { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
-  .btn:hover { text-decoration: none; opacity: .9; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 36px; }
-  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .fact b { display: block; font-size: 22px; }
-  .fact span { color: var(--muted); font-size: 14px; }
+  /* Hero */
+  .hero { position: relative; background: radial-gradient(1200px 600px at 80% -10%, #1d4f93 0%, transparent 60%), linear-gradient(180deg, #0b2447 0%, #0a1d3a 100%); color: #fff; overflow: hidden; padding: 128px 0 72px; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); animation: grid 24s linear infinite; }
+  @keyframes grid { to { background-position: 56px 56px, 56px 56px; } }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); z-index: -1; opacity: .55; animation: float 14s ease-in-out infinite; }
+  .orb.a { width: 420px; height: 420px; background: #2a63b0; top: -120px; right: -80px; }
+  .orb.b { width: 320px; height: 320px; background: #14b8a6; bottom: -140px; left: -80px; opacity: .35; animation-delay: -5s; }
+  .orb.c { width: 200px; height: 200px; background: #2ee6c8; top: 40%; right: 30%; opacity: .18; animation-delay: -9s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-26px) scale(1.08); } }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); font-size: 13px; color: rgba(255,255,255,.82); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(46,230,200,.7); animation: ping 2s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(46,230,200,0); } 100% { box-shadow: 0 0 0 0 rgba(46,230,200,0); } }
+  .hero h1 { font-size: clamp(36px, 7vw, 68px); line-height: 1.05; letter-spacing: -.035em; font-weight: 600; margin: 22px 0 20px; max-width: 900px; }
+  .rotator { display: inline-grid; vertical-align: bottom; }
+  .rotator span { grid-area: 1/1; opacity: 0; transform: translateY(40%); transition: opacity .5s, transform .5s; }
+  .rotator span.on { opacity: 1; transform: none; }
+  .rotator span.off { opacity: 0; transform: translateY(-40%); }
+  .hero .lead { font-size: clamp(16px, 2.2vw, 19px); color: rgba(255,255,255,.72); max-width: 640px; margin: 0 0 32px; font-weight: 300; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { height: 50px; padding: 0 24px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn.primary { background: var(--teal); color: var(--ink); }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(46,230,200,.35); }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.2); color: #fff; background: rgba(255,255,255,.04); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+  .btn svg { width: 18px; height: 18px; transition: transform .2s; }
+  .btn:hover svg { transform: translateX(3px); }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 56px; }
+  .stat { padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); backdrop-filter: blur(6px); }
+  .stat b { display: block; font-size: clamp(26px, 4vw, 36px); font-weight: 600; letter-spacing: -.02em; }
+  .stat > span { font-size: 13px; color: rgba(255,255,255,.62); }
 
-  section { padding: 40px 0; }
-  h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
+  /* Marquee */
+  .marquee { background: #0a1d3a; border-top: 1px solid rgba(255,255,255,.06); overflow: hidden; padding: 18px 0; }
+  .track { display: flex; gap: 44px; width: max-content; animation: scroll 36s linear infinite; }
+  .track span { color: rgba(255,255,255,.5); font-size: 14px; font-weight: 500; white-space: nowrap; display: flex; align-items: center; gap: 44px; }
+  .track span::after { content: "◆"; font-size: 8px; color: var(--teal-deep); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
 
-  .project { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 20px; }
-  .project img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
-  .project .body { padding: 20px; }
-  .project h3 { margin: 0 0 4px; font-size: 20px; }
-  .project .meta { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
-  .project ul { margin: 0 0 14px; padding-left: 20px; }
-  .project li { margin-bottom: 4px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .tag { background: var(--accent-soft); color: #1e40af; border-radius: 999px; padding: 2px 10px; font-size: 13px; }
-  .shots { display: grid; grid-template-columns: 1fr; }
+  /* Sections */
+  section { padding: 88px 0; position: relative; }
+  .alt { background: var(--soft); }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-deep); margin: 0 0 12px; }
+  h2 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; margin: 0 0 14px; max-width: 760px; }
+  .sub { color: var(--muted); max-width: 640px; margin: 0 0 44px; font-size: 17px; font-weight: 300; }
 
-  .grid2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .pillars { display: grid; gap: 16px; }
+  .pillar { position: relative; padding: 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .pillar::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(42,99,176,.09), transparent 45%); opacity: 0; transition: opacity .3s; }
+  .pillar:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(11,36,71,.1); border-color: #cfdcf0; }
+  .pillar:hover::before { opacity: 1; }
+  .icon { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(42,99,176,.12), rgba(46,230,200,.16)); color: var(--blue); margin-bottom: 18px; }
+  .icon svg { width: 22px; height: 22px; }
+  .pillar h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .pillar p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  .job { border-left: 2px solid var(--line); padding: 0 0 22px 18px; position: relative; }
-  .job::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .job h3 { margin: 0; font-size: 17px; }
-  .job .when { color: var(--muted); font-size: 14px; margin: 0 0 6px; }
-  .job p { margin: 0; font-size: 15px; }
+  /* Playbook */
+  .steps { position: relative; display: grid; gap: 14px; counter-reset: s; }
+  .step { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+  .step::before { counter-increment: s; content: "0" counter(s); width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--blue), var(--ink)); }
+  .step h3 { margin: 2px 0 4px; font-size: 17px; font-weight: 600; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  .skills { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .skills div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .skills b { display: block; font-size: 14px; margin-bottom: 4px; }
-  .skills span { color: var(--muted); font-size: 15px; }
+  /* Products */
+  .product { display: grid; gap: 28px; align-items: center; margin-bottom: 72px; }
+  .product:last-of-type { margin-bottom: 40px; }
+  .frame { position: relative; border-radius: 16px; background: #0b2447; padding: 10px 10px 0; box-shadow: 0 30px 70px rgba(11,36,71,.22); transform: perspective(1200px) rotateY(0) rotateX(0); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .frame .bar { display: flex; gap: 6px; padding: 2px 4px 10px; }
+  .frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.2); }
+  .frame .bar i:first-child { background: #ff6b6b; } .frame .bar i:nth-child(2) { background: #ffd166; } .frame .bar i:nth-child(3) { background: #2ee6c8; }
+  .frame img { border-radius: 8px 8px 0 0; }
+  .frame.stack { padding-bottom: 10px; }
+  .frame .float { position: absolute; width: 58%; right: -6%; bottom: -12%; border-radius: 12px; border: 6px solid #0b2447; box-shadow: 0 24px 50px rgba(11,36,71,.3); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+  .tag { font-size: 12.5px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: #eef4fc; color: var(--navy); }
+  .kicker { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--blue); background: #eef4fc; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .product h3 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; letter-spacing: -.025em; margin: 0 0 12px; line-height: 1.15; }
+  .product p { color: var(--muted); margin: 0 0 14px; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .checks li { position: relative; padding-left: 30px; font-size: 15px; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat, linear-gradient(135deg, var(--teal-deep), var(--blue)); }
+  .link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--blue); min-height: 44px; }
+  .link svg { width: 16px; height: 16px; transition: transform .2s; }
+  .link:hover svg { transform: translateX(4px); }
+  .minis { display: grid; gap: 16px; }
+  .mini { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, #fff, #f7faff); transition: transform .3s, box-shadow .3s; }
+  .mini:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(11,36,71,.08); }
+  .mini h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; }
+  .mini p { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
 
-  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); margin-top: 20px; }
-  footer h2 { margin-bottom: 10px; }
+  /* AI */
+  .ai { background: linear-gradient(180deg, #0b2447, #0a1d3a); color: #fff; overflow: hidden; }
+  .ai .sub { color: rgba(255,255,255,.65); }
+  .ai .eyebrow { color: var(--teal); }
+  .ai-grid { display: grid; gap: 16px; }
+  .ai-card { position: relative; padding: 26px; border-radius: var(--radius); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); transition: border-color .3s, transform .3s, background .3s; }
+  .ai-card:hover { border-color: rgba(46,230,200,.45); transform: translateY(-4px); background: rgba(255,255,255,.06); }
+  .ai-card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
+  .ai-card p { margin: 0; color: rgba(255,255,255,.68); font-size: 15px; }
+  .ai-card .guard { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ai-card .guard span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(46,230,200,.12); color: var(--teal); }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .timeline .fill { position: absolute; left: 7px; top: 6px; width: 2px; height: 0; background: linear-gradient(var(--teal-deep), var(--blue)); transition: height .2s linear; }
+  .role { position: relative; padding: 0 0 34px; }
+  .role::before { content: ""; position: absolute; left: -28px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); box-sizing: border-box; }
+  .role.lead::before { border-color: var(--teal-deep); box-shadow: 0 0 0 6px rgba(20,184,166,.15); }
+  .role .when { font-size: 13px; font-weight: 600; color: var(--teal-deep); }
+  .role h3 { margin: 2px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .role p { margin: 0; color: var(--muted); font-size: 15px; max-width: 720px; }
+  .edu { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  /* Contact */
+  .contact { padding: 40px 0 96px; }
+  .cta-box { position: relative; overflow: hidden; border-radius: 28px; padding: 48px 28px; background: radial-gradient(600px 300px at 90% 0%, #1d4f93, transparent 60%), var(--ink); color: #fff; isolation: isolate; }
+  .cta-box::after { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: var(--teal-deep); filter: blur(90px); opacity: .3; bottom: -180px; left: -100px; z-index: -1; animation: float 12s ease-in-out infinite; }
+  .cta-box h2 { color: #fff; }
+  .cta-box p { color: rgba(255,255,255,.7); max-width: 560px; margin: 0 0 28px; font-weight: 300; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 36px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+  .hero .reveal { transition-duration: 1s; }
 
   @media (min-width: 720px) {
-    .project.split { display: grid; grid-template-columns: 1.2fr 1fr; }
-    .project.split img { border-bottom: 0; border-right: 1px solid var(--line); height: 100%; object-fit: cover; object-position: left top; }
-    .shots.two { grid-template-columns: 1fr 1fr; }
-    .shots.two img + img { border-left: 1px solid var(--line); }
-    .grid2 { grid-template-columns: 1fr 1fr; }
-    .skills { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .pillars { grid-template-columns: repeat(2, 1fr); }
+    .ai-grid { grid-template-columns: repeat(2, 1fr); }
+    .minis { grid-template-columns: repeat(2, 1fr); }
+    .cta-box { padding: 64px; }
+  }
+  @media (min-width: 960px) {
+    .links, .cta-sm { display: flex; }
+    .burger, .drawer { display: none; }
+    .pillars { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(5, 1fr); }
+    .step { grid-template-columns: 1fr; padding: 24px; }
+    .product { grid-template-columns: 1.15fr 1fr; gap: 64px; }
+    .product.flip > .media { order: 2; }
+    .frame:hover { transform: perspective(1200px) rotateY(-4deg) rotateX(2deg); }
+    .product.flip .frame:hover { transform: perspective(1200px) rotateY(4deg) rotateX(2deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .rotator span { opacity: 0; } .rotator span.on { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#">Gerald Magnata</a>
-    <nav>
-      <a href="#work">Work</a>
+    <a class="logo" href="#"><span class="mono">GM</span>Gerald Magnata</a>
+    <nav class="links">
+      <a href="#leadership">Leadership</a>
+      <a href="#playbook">Playbook</a>
+      <a href="#products">Products</a>
       <a href="#ai">AI</a>
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
     </nav>
+    <a class="cta-sm" href="#contact">Let's talk</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <a href="#leadership">Leadership</a>
+  <a href="#playbook">Playbook</a>
+  <a href="#products">Products</a>
+  <a href="#ai">AI</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Let's talk</a>
+</nav>
 
-<main class="wrap">
-
-  <section class="hero">
-    <h1>Gerald Magnata</h1>
-    <p class="role">Full-Stack Developer &amp; Technical Lead · Philippines (remote)</p>
-    <p class="lead">I've built production software since before the AI boom: e-commerce, POS, logistics and clinic systems. Today I lead a remote team and build AI features into real products. AI makes me faster; I still review and understand every line I ship.</p>
-    <div class="btns">
-      <a class="btn primary" href="#work">See my work</a>
+<section class="hero">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="wrap">
+    <span class="pill reveal"><span class="dot"></span>Engineering leader · Remote from the Philippines</span>
+    <h1 class="reveal" style="--d:.1s">Engineering that ships<br><span class="rotator" id="rotator"><span class="grad on">products.</span><span class="grad">teams.</span><span class="grad">standards.</span><span class="grad">AI that's safe.</span></span></h1>
+    <p class="lead reveal" style="--d:.2s">Technical Lead with 6+ years across architecture, delivery and production. I set the technical direction, write the standards, review the work and still build hands-on. Outside my day role I designed and run four live products end to end.</p>
+    <div class="btns reveal" style="--d:.3s">
+      <a class="btn primary" href="#products">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn ghost" href="mailto:magnatagerald99@gmail.com">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/gheh0" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="facts">
-      <div class="fact"><b>6+ years</b><span>building and shipping web apps</span></div>
-      <div class="fact"><b>4 live products</b><span>built solo, design to deploy</span></div>
-      <div class="fact"><b>Tech Lead</b><span>remote, for a Norway-based company</span></div>
-      <div class="fact"><b>AI in production</b><span>Claude and OpenAI APIs</span></div>
+    <div class="stats">
+      <div class="stat reveal" style="--d:.35s"><b><i data-count="6" style="font-style:normal">0</i>+</b><span>years shipping production software</span></div>
+      <div class="stat reveal" style="--d:.45s"><b data-count="4">0</b><span>live products, architected and run</span></div>
+      <div class="stat reveal" style="--d:.55s"><b data-count="3">0</b><span>continents of teams and clients</span></div>
+      <div class="stat reveal" style="--d:.65s"><b>2019</b><span>first ML system, before the AI boom</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="work">
-    <h2>Selected work</h2>
-    <p class="sub">Live products I designed, built and run on my own. Every demo uses sample data.</p>
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track">
+    <span>TypeScript</span><span>React</span><span>Node.js</span><span>Laravel</span><span>Python</span><span>PostgreSQL · MySQL</span><span>Docker</span><span>Kubernetes</span><span>Argo CD</span><span>CI/CD</span><span>AWS · Azure · GCP</span><span>Claude API</span><span>OpenAI API</span><span>AI agents</span><span>Multi-tenant SaaS</span>
+  </div>
+</div>
 
-    <article class="project">
-      <div class="shots two">
-        <img src="img/doclys-dashboard.jpg" alt="Doclys clinic dashboard with today's schedule and worklist" width="1366" height="860">
-        <img src="img/doclys-aly.jpg" alt="Aly, the Doclys AI assistant, with messages waiting for staff review" width="1366" height="860">
+<section id="leadership">
+  <div class="wrap">
+    <p class="eyebrow reveal">What I lead</p>
+    <h2 class="reveal">Engineering as a system, not a <span class="grad-dark">heroics</span> show.</h2>
+    <p class="sub reveal">The job is making good outcomes repeatable: clear decisions, small safe releases, and standards that people and AI agents both follow.</p>
+    <div class="pillars">
+      <article class="pillar reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Predictable delivery</h3><p>Big features become small milestones that each ship and get checked. Estimates and a written plan come before anyone builds.</p></article>
+      <article class="pillar reveal" style="--d:.08s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></div><h3>Architecture & decisions</h3><p>Multi-tenant SaaS, integrations and data design. Decisions are written down with the reason, so nothing gets decided by accident in code.</p></article>
+      <article class="pillar reveal" style="--d:.16s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Quality gates</h3><p>Every merge request reviewed, each comment labelled must-fix or should-fix. Staging first, security and launch-readiness audits, rehearsed migrations.</p></article>
+      <article class="pillar reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>AI-native engineering</h3><p>I wrote coding standards for developers and for AI coding agents. AI makes the team faster; review and tests keep it correct.</p></article>
+      <article class="pillar reveal" style="--d:.08s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Remote teams, async by default</h3><p>Leading across a 6–7 hour time difference: daily written updates, early escalation, and business requests turned into buildable tasks.</p></article>
+      <article class="pillar reveal" style="--d:.16s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Product & business sense</h3><p>I own products end to end, from pricing and billing to the help handbook. Technology choices are judged by what they cost and what they return.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="playbook" class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal">Operating playbook</p>
+    <h2 class="reveal">How work moves from idea to production.</h2>
+    <p class="sub reveal">The same loop I run for my team and for my own products.</p>
+    <div class="steps">
+      <div class="step reveal"><div><h3>Plan</h3><p>Written plan, acceptance criteria, estimate. Open decisions listed and resolved first.</p></div></div>
+      <div class="step reveal" style="--d:.08s"><div><h3>Slice</h3><p>Small milestones that can each be shipped, checked and rolled back.</p></div></div>
+      <div class="step reveal" style="--d:.16s"><div><h3>Build & review</h3><p>Tests with the code. Every change reviewed against agreed standards.</p></div></div>
+      <div class="step reveal" style="--d:.24s"><div><h3>Stage & audit</h3><p>Staging first, security and readiness checks, migrations rehearsed.</p></div></div>
+      <div class="step reveal" style="--d:.32s"><div><h3>Ship & learn</h3><p>Release notes, monitoring, and a written record of what changed and why.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <p class="eyebrow reveal">Products I built and run</p>
+    <h2 class="reveal">Four live platforms, architected end to end.</h2>
+    <p class="sub reveal">Designed, built, deployed and operated by me. Every demo runs on sample data.</p>
+
+    <article class="product">
+      <div class="media reveal">
+        <div class="frame stack">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/doclys-dashboard.jpg" alt="Doclys clinic dashboard" width="1366" height="860">
+          <img class="float" src="img/doclys-aly.jpg" alt="Aly, the Doclys AI assistant" width="1366" height="860">
+        </div>
       </div>
-      <div class="body">
-        <h3>Doclys: clinic management SaaS</h3>
-        <p class="meta">Sole developer · architecture, code, tests, deployment, docs</p>
-        <ul>
-          <li>Multi-tenant: one install serves many clinics with full data separation; dedicated installs pull signed updates.</li>
-          <li>Appointments, patient records, payments, packages, HMO claims, inventory, reports, a patient portal and tablet e-signatures.</li>
-          <li>Role-based permissions, audit logs, device and location checks; one login across several clinics.</li>
-          <li>"Aly", an AI assistant on the Claude API (see below), and a help handbook written for clinic staff.</li>
+      <div class="reveal" style="--d:.1s">
+        <span class="kicker">Healthcare SaaS</span>
+        <h3>Doclys: multi-tenant clinic platform</h3>
+        <p>One install serves many clinics with full data separation, while dedicated installs pull signed updates.</p>
+        <ul class="checks">
+          <li>Bookings, records, payments, claims, inventory, portal, e-signatures</li>
+          <li>Role-based access, audit logs, device and location checks</li>
+          <li>Aly, a Claude-powered assistant with privacy built in</li>
+          <li>Staff handbook and a guided demo for every role</li>
         </ul>
-        <div class="tags"><span class="tag">Laravel</span><span class="tag">React + TypeScript</span><span class="tag">Inertia</span><span class="tag">Tailwind</span><span class="tag">Pest</span><span class="tag">Claude API</span></div>
-        <a href="https://doclys.net/demo" target="_blank" rel="noopener">Try the one-click demo →</a> · <a href="https://doclys.net/help" target="_blank" rel="noopener">Staff handbook</a>
+        <div class="tag-row"><span class="tag">Laravel</span><span class="tag">React + TypeScript</span><span class="tag">Pest</span><span class="tag">Claude API</span></div>
+        <a class="link" href="https://doclys.net/demo" target="_blank" rel="noopener">Try the live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
-    <article class="project split">
-      <img src="img/sainhali-dispatch.webp" alt="Sainhali dispatch board showing vehicles and jobs for the week" width="1360" height="820" loading="lazy">
-      <div class="body">
-        <h3>Sainhali: logistics platform</h3>
-        <p class="meta">Sole developer</p>
-        <ul>
-          <li>Onboarding for providers, clients and drivers, with document clearances.</li>
-          <li>Jobs, crews, dispatch, vehicles and live GPS tracking on maps.</li>
-          <li>Billing with plans, credits and activation codes.</li>
-          <li>Mobile-first, English and Filipino, fully rebrandable from config.</li>
+    <article class="product flip">
+      <div class="media reveal">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/sainhali-dispatch.webp" alt="Sainhali dispatch board" width="1360" height="820" loading="lazy">
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <span class="kicker">Logistics platform</span>
+        <h3>Sainhali: logistics from onboarding to billing</h3>
+        <p>Providers, clients and drivers on one platform, rebrandable from config for any market.</p>
+        <ul class="checks">
+          <li>Jobs, crews, dispatch and vehicles</li>
+          <li>Live GPS tracking on maps through tracker APIs</li>
+          <li>Plans, credits and activation-code billing</li>
+          <li>Mobile-first, in English and Filipino</li>
         </ul>
-        <div class="tags"><span class="tag">Laravel</span><span class="tag">React + TypeScript</span><span class="tag">MariaDB</span><span class="tag">Leaflet</span><span class="tag">GPS APIs</span></div>
-        <a href="https://sainhali.ghelys.com" target="_blank" rel="noopener">Try the one-click demo →</a>
+        <div class="tag-row"><span class="tag">Laravel</span><span class="tag">React + TypeScript</span><span class="tag">MariaDB</span><span class="tag">Leaflet</span></div>
+        <a class="link" href="https://sainhali.ghelys.com" target="_blank" rel="noopener">Try the live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
-    <div class="grid2">
-      <article class="card">
-        <h3>Stocklyn: retail back office and POS</h3>
-        <p>Inventory, purchasing and daily sales for real stores, plus an installable PWA till. Claude vision turns photographed supplier receipts and old POS reports into structured data. <a href="https://stocklyn.ghelys.com" target="_blank" rel="noopener">stocklyn.ghelys.com</a> (login; happy to demo on a call)</p>
+    <div class="minis">
+      <article class="mini reveal">
+        <span class="kicker">Retail</span>
+        <h3>Stocklyn: back office and POS</h3>
+        <p>Inventory, purchasing and daily sales for real stores, plus an installable PWA till. Claude vision turns receipt photos into structured stock data.</p>
+        <a class="link" href="https://stocklyn.ghelys.com" target="_blank" rel="noopener">stocklyn.ghelys.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
-      <article class="card">
-        <h3>Ghelys Social: social media automation</h3>
-        <p>Scheduled Facebook and Instagram posts and reels through the Meta Graph API, with signed requests and retries that resume safely. Part of the <a href="https://ghelys.com" target="_blank" rel="noopener">Ghelys</a> platform.</p>
+      <article class="mini reveal" style="--d:.08s">
+        <span class="kicker">Automation</span>
+        <h3>Ghelys: the platform hub</h3>
+        <p>Central accounts, billing, security alerts and social automation (Facebook and Instagram posts and reels via the Meta Graph API) shared by every product.</p>
+        <a class="link" href="https://ghelys.com" target="_blank" rel="noopener">ghelys.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="ai">
-    <h2>AI I've put into production</h2>
-    <p class="sub">The model is the easy part. The work is making it safe, accurate and affordable.</p>
-    <div class="grid2">
-      <div class="card">
-        <h3>Aly, a clinic assistant (Claude API)</h3>
-        <p>Writes daily briefs, drafts patient messages and proposes bookings. Patient names and IDs are swapped for tokens before anything reaches the model. Permissions are enforced in code, not in the prompt. Staff confirm every action, and each clinic has a monthly cost cap.</p>
+<section id="ai" class="ai">
+  <div class="wrap">
+    <p class="eyebrow reveal">AI in production</p>
+    <h2 class="reveal">The model is the easy part. <span class="grad">Trust is the work.</span></h2>
+    <p class="sub reveal">Every AI feature I ship has privacy, permissions, human approval and cost control designed in.</p>
+    <div class="ai-grid">
+      <div class="ai-card reveal"><h3>Aly, a clinic assistant</h3><p>Writes daily briefs, drafts patient messages and proposes bookings on the Claude API.</p><div class="guard"><span>Pseudonymised data</span><span>Permissions in code</span><span>Staff confirm each action</span><span>Cost cap</span></div></div>
+      <div class="ai-card reveal" style="--d:.08s"><h3>Receipt and report scanning</h3><p>Claude vision turns supplier receipts and old POS reports into clean stock entries.</p><div class="guard"><span>Confidence per line</span><span>Human approval</span><span>Metered cost</span></div></div>
+      <div class="ai-card reveal"><h3>AI website builder</h3><p>Clinics describe a site; the model returns a page spec that is validated and rendered as fast static pages.</p><div class="guard"><span>Validated like user input</span><span>Facts from records, not the model</span></div></div>
+      <div class="ai-card reveal" style="--d:.08s"><h3>Support automation</h3><p>Email, SMS and voice workflows with intent-based replies (Laivly), and AI automation tied to GoHighLevel CRM.</p><div class="guard"><span>OpenAI</span><span>Azure</span><span>Docker</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow reveal">Experience</p>
+    <h2 class="reveal">From engineer to lead.</h2>
+    <p class="sub reveal">Some clients are under NDA, so they're described by role only.</p>
+    <div class="timeline" id="timeline">
+      <div class="fill" id="fill"></div>
+      <div class="role lead reveal"><div class="when">Jan 2026 – present</div><h3>Technical Lead (remote) · Norway-based company</h3><p>Own technical decisions, production stability and delivery. Review the team's work, wrote standards for developers and AI coding agents, plan releases as shippable milestones, and still build features.</p></div>
+      <div class="role reveal"><div class="when">Nov – Dec 2025</div><h3>Full Stack Developer · client in Camarines Sur</h3><p>Online ordering with delivery management for cooperatives.</p></div>
+      <div class="role reveal"><div class="when">Jun – Oct 2025</div><h3>Senior Software Engineer · QNE Software Philippines</h3><p>Product features and 10+ custom reports; fixed 50+ production issues. ASP.NET Core, Angular, SQL Server.</p></div>
+      <div class="role reveal"><div class="when">Jan – May 2025</div><h3>Full Stack Developer · client in Singapore</h3><p>AI automation connected to GoHighLevel CRM.</p></div>
+      <div class="role reveal"><div class="when">Mar 2023 – Oct 2024</div><h3>Implementation Specialist · Laivly, Canada</h3><p>Designed and deployed AI workflows for email, SMS and voice transcription.</p></div>
+      <div class="role lead reveal"><div class="when">May 2020 – Feb 2023</div><h3>Lead Software Developer · Aorx Web Development Services</h3><p>Led builds of e-commerce, POS, logistics, property management, LMS and support systems.</p></div>
+      <div class="role reveal"><div class="when">2019</div><h3>Intern · Pacific Blue IT</h3><p>Led a face-recognition attendance system (Python, OpenCV, TensorFlow) at 95% accuracy.</p></div>
+    </div>
+    <p class="edu reveal">BS Computer Engineering · Google Cybersecurity and Project Management certificates · Scrum Foundation</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <p class="eyebrow">Let's talk</p>
+      <h2>Need someone to own engineering end to end?</h2>
+      <p>Open to engineering leadership and senior roles. Happy to walk you through any product, or how I'd run your team.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:magnatagerald99@gmail.com">magnatagerald99@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/gheh0" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-      <div class="card">
-        <h3>Receipt and report scanning (Claude vision)</h3>
-        <p>Turns photos of supplier receipts, old POS sales reports and transfer lists into clean stock entries. Every line carries a confidence level, a person approves it before it's saved, and every scan's cost is metered.</p>
-      </div>
-      <div class="card">
-        <h3>AI clinic website builder</h3>
-        <p>Clinics describe the site they want; Claude returns a page spec that my code validates like any user input and renders as fast static pages. Facts like hours and services come from records, never from the model.</p>
-      </div>
-      <div class="card">
-        <h3>Automation for support teams</h3>
-        <p>At Laivly: AI workflows for email, SMS and voice transcription with intent-based replies. For a Singapore client: AI content collection, replies and reports connected to GoHighLevel CRM.</p>
-      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <p class="sub">Some clients are under NDA, so they're described by role only.</p>
-    <div class="job">
-      <h3>Technical Lead (remote) · Norway-based company</h3>
-      <p class="when">Jan 2026 – present</p>
-      <p>Own technical decisions, production stability and delivery, and still build hands-on. Review merge requests, write coding standards for developers and AI coding agents, plan features as small shippable milestones, and release through staging.</p>
-    </div>
-    <div class="job">
-      <h3>Full Stack Developer (part-time) · client in Camarines Sur</h3>
-      <p class="when">Nov – Dec 2025</p>
-      <p>Online ordering with delivery management for cooperatives. Laravel, React, Firebase.</p>
-    </div>
-    <div class="job">
-      <h3>Senior Software Engineer · QNE Software Philippines</h3>
-      <p class="when">Jun – Oct 2025</p>
-      <p>Product features and 10+ custom reports, 50+ production fixes. ASP.NET Core, Angular, SQL Server.</p>
-    </div>
-    <div class="job">
-      <h3>Full Stack Developer (remote) · client in Singapore</h3>
-      <p class="when">Jan – May 2025</p>
-      <p>AI automation connected to GoHighLevel CRM. PHP, Node.js, GCP.</p>
-    </div>
-    <div class="job">
-      <h3>Implementation Specialist · Laivly (Canada, remote)</h3>
-      <p class="when">Mar 2023 – Oct 2024</p>
-      <p>AI automation workflows for email, SMS and voice. Node.js, Docker, OpenAI, Azure.</p>
-    </div>
-    <div class="job">
-      <h3>Lead Software Developer · Aorx Web Development Services</h3>
-      <p class="when">May 2020 – Feb 2023</p>
-      <p>Led builds of e-commerce, POS, logistics, property management, task management, LMS and support systems.</p>
-    </div>
-    <div class="job">
-      <h3>Intern · Pacific Blue IT</h3>
-      <p class="when">2019</p>
-      <p>Led a face-recognition attendance system (Python, OpenCV, TensorFlow) with 95% accuracy.</p>
-    </div>
-    <p class="sub" style="margin-top:8px">BS Computer Engineering, 2020 · Google Cybersecurity and Project Management certificates · Scrum Foundation</p>
-  </section>
+<footer>© <span id="yr"></span> Gerald Magnata</footer>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><b>Languages</b><span>TypeScript, JavaScript, PHP, Python, C#, SQL</span></div>
-      <div><b>Frameworks</b><span>Laravel, React, Node.js, Angular, ASP.NET Core</span></div>
-      <div><b>AI</b><span>Claude and OpenAI APIs, vision, AI agents, Claude Code, prompt engineering</span></div>
-      <div><b>Data</b><span>MySQL, MariaDB, SQL Server, SQLite, MongoDB</span></div>
-      <div><b>DevOps</b><span>Git, Docker, Kubernetes, Argo CD, CI/CD, AWS, Azure, GCP</span></div>
-      <div><b>Practice</b><span>Architecture, automated testing, code review, staged releases, documentation</span></div>
-    </div>
-  </section>
+<script>
+  // Header style on scroll
+  const hdr = document.getElementById('top');
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  <footer id="contact">
-    <h2>Let's talk</h2>
-    <p class="sub">Open to full-time and contract roles. Happy to walk you through any project on a call.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:magnatagerald99@gmail.com">magnatagerald99@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/gheh0" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </footer>
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const setMenu = open => { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('#drawer a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-</main>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Count-up stats
+  const countIo = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, t0 = performance.now();
+    const tick = t => { const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    still ? el.textContent = end : requestAnimationFrame(tick);
+    countIo.unobserve(el);
+  }), { threshold: .5 });
+  document.querySelectorAll('[data-count]').forEach(el => countIo.observe(el));
+
+  // Rotating headline word
+  const words = [...document.querySelectorAll('#rotator span')];
+  let i = 0;
+  if (!still) setInterval(() => {
+    const cur = words[i]; i = (i + 1) % words.length; const next = words[i];
+    cur.classList.remove('on'); cur.classList.add('off');
+    next.classList.remove('off'); next.classList.add('on');
+    setTimeout(() => cur.classList.remove('off'), 500);
+  }, 2400);
+
+  // Seamless marquee
+  const track = document.getElementById('track'); track.innerHTML += track.innerHTML;
+
+  // Spotlight on pillar cards
+  document.querySelectorAll('.pillar').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // Timeline progress line
+  const tl = document.getElementById('timeline'), fill = document.getElementById('fill');
+  const onTl = () => { const r = tl.getBoundingClientRect(); const p = Math.min(Math.max((innerHeight * .7 - r.top) / r.height, 0), 1); fill.style.height = (p * (r.height - 12)) + 'px'; };
+  addEventListener('scroll', onTl, { passive: true }); onTl();
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
