@@ -104,12 +104,47 @@
   .pillar h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
   .pillar p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  /* Playbook */
-  .steps { position: relative; display: grid; gap: 14px; counter-reset: s; }
-  .step { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
-  .step::before { counter-increment: s; content: "0" counter(s); width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--blue), var(--ink)); }
-  .step h3 { margin: 2px 0 4px; font-size: 17px; font-weight: 600; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  /* Walkthrough player (Playbook + Security) */
+  .player { display: grid; gap: 14px; }
+  .p-tabs { position: relative; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px 4px; }
+  .p-tabs::-webkit-scrollbar { display: none; }
+  .p-tab { flex: none; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-family: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+  .p-tab b { font-size: 12px; font-weight: 600; color: var(--teal-deep); letter-spacing: .06em; }
+  .p-tab:hover { border-color: #cfdcf0; color: var(--fg); }
+  .p-tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .p-tab[aria-selected="true"] b { color: var(--teal); }
+  .p-stage { position: relative; border-radius: 20px; background: #fff; border: 1px solid var(--line); padding: 24px 20px 16px; overflow: hidden; min-width: 0; }
+  .p-bar { position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--line); }
+  .p-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal-deep), var(--blue)); }
+  .player.playing .p-bar i { animation: pfill var(--dur, 8s) linear forwards; }
+  @keyframes pfill { to { width: 100%; } }
+  .slides { display: grid; }
+  .slide { grid-area: 1/1; display: grid; gap: 18px; align-content: start; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; min-width: 0; }
+  .slide.on { visibility: visible; opacity: 1; }
+  .slide h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .slide p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .p-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .p-ctrl .count { margin-right: auto; font-size: 13px; color: var(--muted); }
+  .p-btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--fg); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .p-btn:disabled { opacity: .4; cursor: default; }
+  .p-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .p-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* Mock window inside a slide */
+  .win { min-width: 0; border-radius: 14px; background: #0b2447; color: #dbe7f5; padding: 10px 14px 14px; font: 12.5px/1.7 ui-monospace, 'Cascadia Code', Consolas, monospace; box-shadow: 0 20px 44px rgba(11,36,71,.18); }
+  .wbar { display: flex; align-items: center; gap: 6px; padding-bottom: 9px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.08); font: 500 11.5px/1 'Sora', sans-serif; color: rgba(255,255,255,.5); }
+  .wbar i { width: 9px; height: 9px; border-radius: 50%; background: #ff6b6b; } .wbar i:nth-child(2) { background: #ffd166; } .wbar i:nth-child(3) { background: #2ee6c8; }
+  .wbar span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .win > div { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .win .gap { margin-top: 10px; }
+  .ok { color: var(--teal); } .bad { color: #ff8a8a; } .dim { color: rgba(219,231,245,.5); } .key { color: #8fd3ff; } .warn { color: #ffd166; }
+  .tagx { display: inline-block; padding: 0 7px; border-radius: 6px; font: 700 10.5px/1.7 'Sora', sans-serif; letter-spacing: .04em; }
+  .tagx.must { background: rgba(255,107,107,.18); color: #ff8a8a; } .tagx.should { background: rgba(255,209,102,.16); color: #ffd166; } .tagx.pass { background: rgba(46,230,200,.15); color: var(--teal); } .tagx.idle { background: rgba(255,255,255,.08); color: rgba(219,231,245,.6); }
+  .code6 { display: flex; gap: 6px; padding: 4px 0; } .code6 b { width: 30px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; color: #fff; font-size: 15px; }
+  .hub { margin-top: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(46,230,200,.35); background: rgba(46,230,200,.08); }
+  .a { opacity: 0; }
+  .slide.on .a { animation: pop .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * .55s + .15s); }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
   /* Products */
   .product { display: grid; gap: 28px; align-items: center; margin-bottom: 72px; }
@@ -158,15 +193,6 @@
   .shield i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(42,99,176,.25); animation: ring 3s ease-out infinite; }
   .shield i:nth-child(2) { animation-delay: 1s; } .shield i:nth-child(3) { animation-delay: 2s; }
   @keyframes ring { from { transform: scale(.45); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
-  .layers { display: grid; gap: 12px; }
-  .layer { position: relative; display: grid; align-content: start; gap: 10px; padding: 20px 22px 20px 26px; border-radius: 16px; background: #fff; border: 1px solid var(--line); overflow: hidden; transition: box-shadow .3s, transform .3s; }
-  .layer:hover { transform: translateX(4px); box-shadow: 0 16px 36px rgba(11,36,71,.08); }
-  .layer::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--teal-deep), var(--blue)); transform: scaleY(0); transform-origin: top; transition: transform .8s cubic-bezier(.2,.7,.2,1) .2s; }
-  .layer.in::before { transform: scaleY(1); }
-  .layer .lh { display: flex; align-items: baseline; gap: 12px; }
-  .layer .ln { font-size: 12px; font-weight: 600; color: var(--teal-deep); letter-spacing: .08em; }
-  .layer h3 { margin: 0; font-size: 17px; font-weight: 600; }
-  .layer p { margin: 0; color: var(--muted); font-size: 15px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: #eef4fc; color: var(--navy); }
   .principles { display: grid; gap: 12px; margin-top: 28px; }
@@ -211,10 +237,10 @@
     .links, .cta-sm { display: flex; }
     .burger, .drawer { display: none; }
     .pillars { grid-template-columns: repeat(3, 1fr); }
-    .steps { grid-template-columns: repeat(5, 1fr); }
-    .layers { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .layer:hover { transform: translateY(-3px); }
-    .step { grid-template-columns: 1fr; padding: 24px; }
+    .player { grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+    .p-tabs { flex-direction: column; margin: 0; padding: 0; overflow: visible; }
+    .p-stage { padding: 30px 28px 16px; }
+    .slide { grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; }
     .product { grid-template-columns: 1.15fr 1fr; gap: 64px; }
     .product.flip > .media { order: 2; }
     .frame:hover { transform: perspective(1200px) rotateY(-4deg) rotateX(2deg); }
@@ -222,7 +248,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
+    .reveal, .a { opacity: 1; transform: none; }
     .rotator span { opacity: 0; } .rotator span.on { opacity: 1; transform: none; }
   }
 </style>
@@ -300,14 +326,80 @@
   <div class="wrap">
     <p class="eyebrow reveal">Operating playbook</p>
     <h2 class="reveal">How work moves from idea to production.</h2>
-    <p class="sub reveal">The same loop I run for my team and for my own products.</p>
-    <div class="steps">
-      <div class="step reveal"><div><h3>Plan</h3><p>Written plan, acceptance criteria, estimate. Open decisions listed and resolved first.</p></div></div>
-      <div class="step reveal" style="--d:.08s"><div><h3>Slice</h3><p>Small milestones that can each be shipped, checked and rolled back.</p></div></div>
-      <div class="step reveal" style="--d:.16s"><div><h3>Build & review</h3><p>Tests with the code. Every change reviewed against agreed standards.</p></div></div>
-      <div class="step reveal" style="--d:.24s"><div><h3>Stage & audit</h3><p>Staging first, security and readiness checks, migrations rehearsed.</p></div></div>
-      <div class="step reveal" style="--d:.32s"><div><h3>Ship & learn</h3><p>Release notes, monitoring, and a written record of what changed and why.</p></div></div>
+    <p class="sub reveal">The same loop I run for my team and for my own products. Follow one feature through it.</p>
+    <div class="player reveal" data-player aria-label="Playbook walkthrough">
+      <div class="p-tabs" role="tablist">
+        <button class="p-tab" role="tab"><b>01</b>Plan</button>
+        <button class="p-tab" role="tab"><b>02</b>Slice</button>
+        <button class="p-tab" role="tab"><b>03</b>Build &amp; review</button>
+        <button class="p-tab" role="tab"><b>04</b>Stage &amp; audit</button>
+        <button class="p-tab" role="tab"><b>05</b>Ship &amp; learn</button>
+      </div>
+      <div class="p-stage">
+        <div class="p-bar"><i></i></div>
+        <div class="slides">
+          <div class="slide" role="tabpanel">
+            <div><h3>Plan</h3><p>Nothing gets built from a chat message. A written plan comes first: the goal, acceptance criteria, an estimate, and every open decision listed and answered with its reason.</p><div class="chips"><span>Acceptance criteria</span><span>Estimate</span><span>Decision log</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>plan · recurring billing</span></div>
+              <div class="a" style="--i:0"><span class="key">Goal</span>  Customers billed monthly, no manual invoices</div>
+              <div class="a gap" style="--i:1"><span class="key">Acceptance</span></div>
+              <div class="a" style="--i:2"> <span class="ok">☑</span> Invoice created on the plan's billing day</div>
+              <div class="a" style="--i:3"> <span class="ok">☑</span> Failed payment retries, then notifies the owner</div>
+              <div class="a gap" style="--i:4"><span class="key">Estimate</span>  3 milestones · about 6 days</div>
+              <div class="a gap" style="--i:5"><span class="key">Open decisions</span></div>
+              <div class="a" style="--i:6"> <span class="ok">✓</span> Pro-rate mid-month upgrades? <span class="dim">→ yes, fairer</span></div>
+              <div class="a" style="--i:7"> <span class="ok">✓</span> Who can cancel? <span class="dim">→ owners only</span></div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Slice</h3><p>Big features become small milestones. Each one ships on its own, gets checked by someone else, and can be rolled back without touching the rest. Unfinished work stays behind a feature flag.</p><div class="chips"><span>Small releases</span><span>Feature flags</span><span>Rollback plan</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>milestones · recurring billing</span></div>
+              <div class="a" style="--i:0"><span class="key">M1</span>  Data model + plans  <span class="tagx pass">SHIPPED</span></div>
+              <div class="a" style="--i:1"><span class="dim">    checked · rollback ready</span></div>
+              <div class="a gap" style="--i:2"><span class="key">M2</span>  Billing-day job + invoices  <span class="tagx should">IN REVIEW</span></div>
+              <div class="a" style="--i:3"><span class="dim">    flag on for staff only</span></div>
+              <div class="a gap" style="--i:4"><span class="key">M3</span>  Retries, emails, settings  <span class="tagx idle">NEXT</span></div>
+              <div class="a gap" style="--i:5"><span class="ok">→</span> each one staged and verified before the next starts</div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Build &amp; review</h3><p>Tests are written with the code, not after. Every merge request is reviewed against written standards. Each comment is marked must-fix or should-fix and tied to the exact line, whether a person or an AI agent wrote the code.</p><div class="chips"><span>Tests with code</span><span>Must-fix / should-fix</span><span>Standards for AI agents</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>merge request · review</span></div>
+              <div class="a" style="--i:0"><span class="dim">41</span> <span class="ok">+</span> $invoice = Invoice::find($id);</div>
+              <div class="a" style="--i:1">   <span class="tagx must">MUST-FIX</span> lookup isn't scoped to the tenant</div>
+              <div class="a gap" style="--i:2"><span class="dim">57</span> <span class="ok">+</span> if ($tries &gt; 3) {</div>
+              <div class="a" style="--i:3">   <span class="tagx should">SHOULD-FIX</span> name the limit: MAX_RETRIES</div>
+              <div class="a gap" style="--i:4"><span class="dim">41</span> <span class="ok">+</span> $invoice = $tenant-&gt;invoices()-&gt;findOrFail($id);</div>
+              <div class="a gap" style="--i:5"><span class="tagx pass">APPROVED</span> tests added for both cases</div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Stage &amp; audit</h3><p>Every release runs on staging first. I check it on desktop and at phone width, run a security and launch-readiness audit, rehearse data migrations on a copy, and confirm the rollback works.</p><div class="chips"><span>Staging</span><span>Security audit</span><span>Rehearsed migrations</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>release checklist</span></div>
+              <div class="a" style="--i:0"><span class="ok">✓</span> Deployed to staging</div>
+              <div class="a" style="--i:1"><span class="ok">✓</span> Checked on desktop and at 360px</div>
+              <div class="a" style="--i:2"><span class="ok">✓</span> Security audit: permissions, inputs, secrets</div>
+              <div class="a" style="--i:3"><span class="ok">✓</span> Migration rehearsed on a copy of live data</div>
+              <div class="a" style="--i:4"><span class="ok">✓</span> Rollback tested</div>
+              <div class="a gap" style="--i:5"><span class="key">→</span> Ready for production</div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Ship &amp; learn</h3><p>Releases go out with plain-language notes for users, monitoring afterwards, and a written record of what changed and why, so the next person doesn't have to guess.</p><div class="chips"><span>Release notes</span><span>Monitoring</span><span>Written decisions</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>release · v1.4.0</span></div>
+              <div class="a" style="--i:0"><span class="key">What's new</span></div>
+              <div class="a" style="--i:1"> • Automatic monthly billing</div>
+              <div class="a" style="--i:2"> • Clearer failed-payment emails</div>
+              <div class="a gap" style="--i:3"><span class="key">First 24 hours</span>  errors ▁▁▂▁▁▁▁ <span class="ok">normal</span></div>
+              <div class="a gap" style="--i:4"><span class="key">Decision log</span></div>
+              <div class="a" style="--i:5"> <span class="dim">Pro-rate upgrades: yes · fairer to customers</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-ctrl"><span class="count">1 / 5</span><button class="p-btn" data-play aria-pressed="false">Pause</button><button class="p-btn" data-prev>Back</button><button class="p-btn primary" data-next>Next</button></div>
+      </div>
     </div>
+    <p class="p-note reveal">Illustration with sample data.</p>
   </div>
 </section>
 
@@ -399,21 +491,103 @@
       <div>
         <p class="eyebrow reveal">Security by design</p>
         <h2 class="reveal">How I secure what I build.</h2>
-        <p class="sub reveal">My products handle patient records, payments and business data, so security is part of the architecture, not a checklist at the end. Defense in depth, layer by layer.</p>
+        <p class="sub reveal">Health records, deliveries, payments or store inventory: every system I build gets the same layers, designed in from day one rather than bolted on at the end. Follow a request through them.</p>
       </div>
       <div class="shield reveal" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg></div>
     </div>
-    <div class="layers">
-      <div class="layer reveal"><div class="lh"><span class="ln">01</span><h3>Identity & sign-in</h3></div><p>Email sign-in codes, a trusted-device key and an optional location check before staff reach sensitive data, switched on per organisation.</p><div class="chips"><span>Sign-in codes</span><span>Device key</span><span>GPS gate</span><span>Separate patient and staff accounts</span></div></div>
-      <div class="layer reveal" style="--d:.06s"><div class="lh"><span class="ln">02</span><h3>Access control</h3></div><p>Role-based permissions checked on the server for every request, with strict tenant isolation so one clinic or company can never see another's data.</p><div class="chips"><span>RBAC</span><span>Multi-tenant isolation</span><span>Least privilege</span><span>Revocable share links</span></div></div>
-      <div class="layer reveal" style="--d:.12s"><div class="lh"><span class="ln">03</span><h3>Data protection</h3></div><p>Uploads on private storage, sensitive notes kept out of logs, prints and exports, and personal data pseudonymised before it reaches any AI model.</p><div class="chips"><span>Private file storage</span><span>Pseudonymisation</span><span>Data kept out of logs</span><span>Secrets never in code</span></div></div>
-      <div class="layer reveal" style="--d:.18s"><div class="lh"><span class="ln">04</span><h3>Integrity & integrations</h3></div><p>Signed releases for self-hosted installs, signed requests and webhooks, HMAC payment links that can be rotated, and bot protection on public forms.</p><div class="chips"><span>Signed releases</span><span>Signed webhooks</span><span>HMAC tokens</span><span>Turnstile</span></div></div>
-      <div class="layer reveal" style="--d:.24s"><div class="lh"><span class="ln">05</span><h3>Monitoring & audit</h3></div><p>Audit trails on every create, update and delete. Security events from every product flow into one central security hub for review.</p><div class="chips"><span>Audit logs</span><span>Central security hub</span><span>Alerts</span></div></div>
-      <div class="layer reveal" style="--d:.3s"><div class="lh"><span class="ln">06</span><h3>Operations & recovery</h3></div><p>Security and launch-readiness audits before releases, staging first, rehearsed migrations, and daily backups copied off the server.</p><div class="chips"><span>Pre-release audits</span><span>Staging</span><span>Daily off-site backups</span></div></div>
+    <div class="player reveal" data-player aria-label="Security walkthrough">
+      <div class="p-tabs" role="tablist">
+        <button class="p-tab" role="tab"><b>01</b>Identity &amp; sign-in</button>
+        <button class="p-tab" role="tab"><b>02</b>Access control</button>
+        <button class="p-tab" role="tab"><b>03</b>Data protection</button>
+        <button class="p-tab" role="tab"><b>04</b>Integrity</button>
+        <button class="p-tab" role="tab"><b>05</b>Monitoring &amp; audit</button>
+        <button class="p-tab" role="tab"><b>06</b>Operations</button>
+      </div>
+      <div class="p-stage">
+        <div class="p-bar"><i></i></div>
+        <div class="slides">
+          <div class="slide" role="tabpanel">
+            <div><h3>Identity &amp; sign-in</h3><p>No passwords to leak. Sign-in codes go to email, each browser earns a trusted-device key, and organisations that need it can add a location gate. Customers and staff never share an account.</p><div class="chips"><span>Sign-in codes</span><span>Device key</span><span>Location gate</span><span>Separate customer and staff accounts</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>sign-in</span></div>
+              <div class="a" style="--i:0"><span class="dim">email</span>  ops@acme-logistics.example</div>
+              <div class="a" style="--i:1"><span class="ok">✓</span> 6-digit code sent · expires soon</div>
+              <div class="a code6" style="--i:2"><b>4</b><b>8</b><b>1</b><b>9</b><b>0</b><b>3</b></div>
+              <div class="a" style="--i:3"><span class="warn">!</span> New device · verification required</div>
+              <div class="a" style="--i:4"><span class="ok">✓</span> Device verified · trusted key saved</div>
+              <div class="a" style="--i:5"><span class="ok">✓</span> Location check · inside allowed area</div>
+              <div class="a gap" style="--i:6"><span class="key">→</span> Signed in as Dispatcher · acme-logistics</div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Access control</h3><p>The server checks every request: who you are, which organisation you're acting for, and whether your role allows it. Queries are scoped to the tenant automatically, so one missed filter can't leak another tenant's data.</p><div class="chips"><span>RBAC</span><span>Tenant isolation</span><span>Least privilege</span><span>Revocable share links</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>request pipeline</span></div>
+              <div class="a" style="--i:0"><span class="key">PATCH</span> /invoices/233 <span class="dim">· bayview-clinic</span></div>
+              <div class="a" style="--i:1">  auth ....... <span class="ok">✓ signed in</span></div>
+              <div class="a" style="--i:2">  membership . <span class="ok">✓ Billing role here</span></div>
+              <div class="a" style="--i:3">  policy ..... <span class="ok">✓ invoices.update</span></div>
+              <div class="a" style="--i:4">  <span class="ok">200 OK</span> <span class="dim">· change audited</span></div>
+              <div class="a gap" style="--i:5"><span class="key">GET</span> /invoices/981 <span class="dim">· acme-logistics</span></div>
+              <div class="a" style="--i:6">  tenant ..... <span class="bad">✗ not your organisation</span></div>
+              <div class="a" style="--i:7">  <span class="bad">404</span> <span class="dim">· doesn't even confirm it exists</span></div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Data protection</h3><p>Sensitive data stays where it belongs. Files sit on private storage behind short-lived links, chosen fields never reach logs, prints or exports, and personal details are swapped for tokens before any text goes to an AI model.</p><div class="chips"><span>Private storage</span><span>Pseudonymisation</span><span>Kept out of logs</span><span>No secrets in code</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>before it reaches the model</span></div>
+              <div class="a" style="--i:0"><span class="dim">original</span></div>
+              <div class="a" style="--i:1">"Maria Santos (0917 555 0123) wants to move Friday's delivery."</div>
+              <div class="a gap" style="--i:2"><span class="dim">sent to the model</span></div>
+              <div class="a" style="--i:3">"<span class="ok">[P1]</span> (<span class="ok">[PHONE1]</span>) wants to move Friday's delivery."</div>
+              <div class="a" style="--i:4"><span class="dim">names restored on screen only</span></div>
+              <div class="a gap" style="--i:5"><span class="key">file</span> id-photo.jpg → private · link expires</div>
+              <div class="a" style="--i:6"><span class="key">log </span> private note → <span class="ok">[redacted]</span></div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Integrity &amp; integrations</h3><p>Anything that crosses a boundary is signed. Webhooks are verified before they're read, payment and share links carry tokens that can be rotated, self-hosted installs only accept signed releases, and public forms keep bots out.</p><div class="chips"><span>Signed webhooks</span><span>HMAC tokens</span><span>Signed releases</span><span>Bot protection</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>verify before trust</span></div>
+              <div class="a" style="--i:0"><span class="key">POST</span> /webhooks/payments</div>
+              <div class="a" style="--i:1">  signature: sha256=9f2c…e41a</div>
+              <div class="a" style="--i:2">  hmac(body, secret) … <span class="ok">✓ match</span></div>
+              <div class="a" style="--i:3">  <span class="ok">accepted</span> <span class="dim">· processed once</span></div>
+              <div class="a gap" style="--i:4"><span class="key">POST</span> /webhooks/payments <span class="dim">· body altered</span></div>
+              <div class="a" style="--i:5">  <span class="bad">✗ mismatch → 401, nothing stored</span></div>
+              <div class="a gap" style="--i:6"><span class="key">update</span> release-1.4.0.zip</div>
+              <div class="a" style="--i:7">  signature … <span class="ok">✓ verified</span> → installed</div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Monitoring &amp; audit</h3><p>Every create, update and delete is recorded with who did it and what changed. Security events from every product flow into one central hub, so a pattern in one app gets noticed across all of them.</p><div class="chips"><span>Audit trail</span><span>Central security hub</span><span>Alerts</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>audit trail → security hub</span></div>
+              <div class="a dim" style="--i:0">time   who      action</div>
+              <div class="a" style="--i:1">09:14  r.cruz   price 1,200 → 1,500</div>
+              <div class="a" style="--i:2">09:15  j.reyes  deleted crew #12 <span class="dim">(reason)</span></div>
+              <div class="a" style="--i:3">09:21  k.lim    exported report</div>
+              <div class="a warn" style="--i:4">09:30  ?        6 failed sign-ins · new device</div>
+              <div class="a hub" style="--i:5"><span class="ok">→ Security hub</span> · alert raised for review</div>
+            </div>
+          </div>
+          <div class="slide" role="tabpanel">
+            <div><h3>Operations &amp; recovery</h3><p>Nothing reaches production untested. Each release passes the tests, a code review, a staging run and a security and readiness audit. Migrations are rehearsed on a copy first, and backups leave the server every day.</p><div class="chips"><span>Release gate</span><span>Staging</span><span>Daily off-site backups</span></div></div>
+            <div class="win"><div class="wbar"><i></i><i></i><i></i><span>release gate</span></div>
+              <div class="a" style="--i:0"><span class="ok">✓</span> Automated tests   <span class="dim">passed</span></div>
+              <div class="a" style="--i:1"><span class="ok">✓</span> Code review       <span class="dim">no must-fix left</span></div>
+              <div class="a" style="--i:2"><span class="ok">✓</span> Staging           <span class="dim">checked on a phone</span></div>
+              <div class="a" style="--i:3"><span class="ok">✓</span> Security audit    <span class="dim">passed</span></div>
+              <div class="a" style="--i:4"><span class="ok">✓</span> Migration         <span class="dim">rehearsed on a copy</span></div>
+              <div class="a" style="--i:5"><span class="key">→</span> Production</div>
+              <div class="a gap" style="--i:6"><span class="dim">nightly</span> backup → off-site copy <span class="ok">✓</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-ctrl"><span class="count">1 / 6</span><button class="p-btn" data-play aria-pressed="false">Pause</button><button class="p-btn" data-prev>Back</button><button class="p-btn primary" data-next>Next</button></div>
+      </div>
     </div>
+    <p class="p-note reveal">Illustration with sample data. The product code is private; I'm happy to walk through the real implementation on a call.</p>
     <div class="principles">
       <div class="principle reveal"><b>Enforce in code, not in prompts</b>An AI can be talked around. A permission check can't.</div>
-      <div class="principle reveal" style="--d:.08s"><b>Humans approve risky actions</b>Bookings, messages and data changes proposed by AI wait for a person.</div>
+      <div class="principle reveal" style="--d:.08s"><b>Humans approve risky actions</b>Messages, bookings and record changes an AI proposes wait for a person.</div>
       <div class="principle reveal" style="--d:.16s"><b>Assume it will be reviewed</b>Every change goes through review, tests and staging before production.</div>
     </div>
   </div>
@@ -499,6 +673,42 @@
   document.querySelectorAll('.pillar').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
+
+  // Walkthrough players: tabs, back/next, autoplay only while on screen
+  document.querySelectorAll('[data-player]').forEach(p => {
+    const tabsEl = p.querySelector('.p-tabs'), tabs = [...p.querySelectorAll('.p-tab')], slides = [...p.querySelectorAll('.slide')];
+    const next = p.querySelector('[data-next]'), prev = p.querySelector('[data-prev]'), play = p.querySelector('[data-play]');
+    const count = p.querySelector('.count'), bar = p.querySelector('.p-bar i'), dur = 8000;
+    let cur = 0, timer = 0, auto = !still, visible = false;
+    p.style.setProperty('--dur', dur + 'ms');
+    if (still) play.hidden = true;
+    const schedule = () => {
+      clearTimeout(timer); p.classList.remove('playing'); void bar.offsetWidth;
+      if (auto && visible) { p.classList.add('playing'); timer = setTimeout(() => show(cur + 1), dur); }
+    };
+    const show = n => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle('on', k === cur); s.setAttribute('aria-hidden', k !== cur); });
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === cur); t.tabIndex = k === cur ? 0 : -1; });
+      count.textContent = (cur + 1) + ' / ' + slides.length;
+      next.textContent = cur === slides.length - 1 ? 'Start over' : 'Next';
+      prev.disabled = cur === 0;
+      if (tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollTo({ left: tabs[cur].offsetLeft - 20, behavior: still ? 'auto' : 'smooth' });
+      schedule();
+    };
+    const setAuto = on => { auto = on; play.textContent = on ? 'Pause' : 'Play'; play.setAttribute('aria-pressed', !on); };
+    const manual = n => { setAuto(false); show(n); };
+    tabs.forEach((t, k) => t.addEventListener('click', () => manual(k)));
+    tabsEl.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); manual(cur + d); tabs[cur].focus(); }
+    });
+    next.addEventListener('click', () => manual(cur + 1));
+    prev.addEventListener('click', () => manual(cur - 1));
+    play.addEventListener('click', () => { setAuto(!auto); schedule(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: .4 }).observe(p);
+    show(0);
+  });
 
   // Timeline progress line
   const tl = document.getElementById('timeline'), fill = document.getElementById('fill');
