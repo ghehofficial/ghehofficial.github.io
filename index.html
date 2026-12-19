@@ -150,6 +150,29 @@
   .ai-card .guard { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
   .ai-card .guard span { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(46,230,200,.12); color: var(--teal); }
 
+  /* Security */
+  .sec-head { display: grid; gap: 28px; align-items: end; margin-bottom: 40px; }
+  .sec-head .sub { margin-bottom: 0; }
+  .shield { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
+  .shield svg { width: 72px; height: 72px; color: var(--blue); position: relative; z-index: 1; }
+  .shield i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(42,99,176,.25); animation: ring 3s ease-out infinite; }
+  .shield i:nth-child(2) { animation-delay: 1s; } .shield i:nth-child(3) { animation-delay: 2s; }
+  @keyframes ring { from { transform: scale(.45); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
+  .layers { display: grid; gap: 12px; }
+  .layer { position: relative; display: grid; align-content: start; gap: 10px; padding: 20px 22px 20px 26px; border-radius: 16px; background: #fff; border: 1px solid var(--line); overflow: hidden; transition: box-shadow .3s, transform .3s; }
+  .layer:hover { transform: translateX(4px); box-shadow: 0 16px 36px rgba(11,36,71,.08); }
+  .layer::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--teal-deep), var(--blue)); transform: scaleY(0); transform-origin: top; transition: transform .8s cubic-bezier(.2,.7,.2,1) .2s; }
+  .layer.in::before { transform: scaleY(1); }
+  .layer .lh { display: flex; align-items: baseline; gap: 12px; }
+  .layer .ln { font-size: 12px; font-weight: 600; color: var(--teal-deep); letter-spacing: .08em; }
+  .layer h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .layer p { margin: 0; color: var(--muted); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: #eef4fc; color: var(--navy); }
+  .principles { display: grid; gap: 12px; margin-top: 28px; }
+  .principle { padding: 18px 20px; border-radius: 14px; background: linear-gradient(135deg, rgba(42,99,176,.06), rgba(46,230,200,.08)); border: 1px solid #dbe7f5; font-size: 15px; }
+  .principle b { display: block; margin-bottom: 2px; }
+
   /* Timeline */
   .timeline { position: relative; padding-left: 28px; }
   .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
@@ -180,6 +203,8 @@
     .pillars { grid-template-columns: repeat(2, 1fr); }
     .ai-grid { grid-template-columns: repeat(2, 1fr); }
     .minis { grid-template-columns: repeat(2, 1fr); }
+    .sec-head { grid-template-columns: 1fr auto; }
+    .principles { grid-template-columns: repeat(3, 1fr); }
     .cta-box { padding: 64px; }
   }
   @media (min-width: 960px) {
@@ -187,6 +212,8 @@
     .burger, .drawer { display: none; }
     .pillars { grid-template-columns: repeat(3, 1fr); }
     .steps { grid-template-columns: repeat(5, 1fr); }
+    .layers { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .layer:hover { transform: translateY(-3px); }
     .step { grid-template-columns: 1fr; padding: 24px; }
     .product { grid-template-columns: 1.15fr 1fr; gap: 64px; }
     .product.flip > .media { order: 2; }
@@ -210,6 +237,7 @@
       <a href="#playbook">Playbook</a>
       <a href="#products">Products</a>
       <a href="#ai">AI</a>
+      <a href="#security">Security</a>
       <a href="#experience">Experience</a>
     </nav>
     <a class="cta-sm" href="#contact">Let's talk</a>
@@ -221,6 +249,7 @@
   <a href="#playbook">Playbook</a>
   <a href="#products">Products</a>
   <a href="#ai">AI</a>
+  <a href="#security">Security</a>
   <a href="#experience">Experience</a>
   <a href="#contact">Let's talk</a>
 </nav>
@@ -360,6 +389,32 @@
       <div class="ai-card reveal" style="--d:.08s"><h3>Receipt and report scanning</h3><p>Claude vision turns supplier receipts and old POS reports into clean stock entries.</p><div class="guard"><span>Confidence per line</span><span>Human approval</span><span>Metered cost</span></div></div>
       <div class="ai-card reveal"><h3>AI website builder</h3><p>Clinics describe a site; the model returns a page spec that is validated and rendered as fast static pages.</p><div class="guard"><span>Validated like user input</span><span>Facts from records, not the model</span></div></div>
       <div class="ai-card reveal" style="--d:.08s"><h3>Support automation</h3><p>Email, SMS and voice workflows with intent-based replies (Laivly), and AI automation tied to GoHighLevel CRM.</p><div class="guard"><span>OpenAI</span><span>Azure</span><span>Docker</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="security" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow reveal">Security by design</p>
+        <h2 class="reveal">How I secure what I build.</h2>
+        <p class="sub reveal">My products handle patient records, payments and business data, so security is part of the architecture, not a checklist at the end. Defense in depth, layer by layer.</p>
+      </div>
+      <div class="shield reveal" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg></div>
+    </div>
+    <div class="layers">
+      <div class="layer reveal"><div class="lh"><span class="ln">01</span><h3>Identity & sign-in</h3></div><p>Email sign-in codes, a trusted-device key and an optional location check before staff reach sensitive data, switched on per organisation.</p><div class="chips"><span>Sign-in codes</span><span>Device key</span><span>GPS gate</span><span>Separate patient and staff accounts</span></div></div>
+      <div class="layer reveal" style="--d:.06s"><div class="lh"><span class="ln">02</span><h3>Access control</h3></div><p>Role-based permissions checked on the server for every request, with strict tenant isolation so one clinic or company can never see another's data.</p><div class="chips"><span>RBAC</span><span>Multi-tenant isolation</span><span>Least privilege</span><span>Revocable share links</span></div></div>
+      <div class="layer reveal" style="--d:.12s"><div class="lh"><span class="ln">03</span><h3>Data protection</h3></div><p>Uploads on private storage, sensitive notes kept out of logs, prints and exports, and personal data pseudonymised before it reaches any AI model.</p><div class="chips"><span>Private file storage</span><span>Pseudonymisation</span><span>Data kept out of logs</span><span>Secrets never in code</span></div></div>
+      <div class="layer reveal" style="--d:.18s"><div class="lh"><span class="ln">04</span><h3>Integrity & integrations</h3></div><p>Signed releases for self-hosted installs, signed requests and webhooks, HMAC payment links that can be rotated, and bot protection on public forms.</p><div class="chips"><span>Signed releases</span><span>Signed webhooks</span><span>HMAC tokens</span><span>Turnstile</span></div></div>
+      <div class="layer reveal" style="--d:.24s"><div class="lh"><span class="ln">05</span><h3>Monitoring & audit</h3></div><p>Audit trails on every create, update and delete. Security events from every product flow into one central security hub for review.</p><div class="chips"><span>Audit logs</span><span>Central security hub</span><span>Alerts</span></div></div>
+      <div class="layer reveal" style="--d:.3s"><div class="lh"><span class="ln">06</span><h3>Operations & recovery</h3></div><p>Security and launch-readiness audits before releases, staging first, rehearsed migrations, and daily backups copied off the server.</p><div class="chips"><span>Pre-release audits</span><span>Staging</span><span>Daily off-site backups</span></div></div>
+    </div>
+    <div class="principles">
+      <div class="principle reveal"><b>Enforce in code, not in prompts</b>An AI can be talked around. A permission check can't.</div>
+      <div class="principle reveal" style="--d:.08s"><b>Humans approve risky actions</b>Bookings, messages and data changes proposed by AI wait for a person.</div>
+      <div class="principle reveal" style="--d:.16s"><b>Assume it will be reviewed</b>Every change goes through review, tests and staging before production.</div>
     </div>
   </div>
 </section>
