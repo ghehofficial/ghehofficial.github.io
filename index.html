@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerald Magnata – Full-Stack Developer &amp; Technical Lead</title>
+<meta name="description" content="Full-stack developer and Technical Lead with 6+ years of building production web apps, business systems and AI features.">
+<meta property="og:title" content="Gerald Magnata – Full-Stack Developer &amp; Technical Lead">
+<meta property="og:description" content="Production web apps, business systems and AI features. Live demos inside.">
+<meta property="og:image" content="https://ghehofficial.github.io/img/doclys-dashboard.jpg">
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root {
+    --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --bg: #f8fafc;
+    --card: #fff; --accent: #2563eb; --accent-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(248,250,252,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
+  .brand { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  nav { display: flex; gap: 16px; overflow-x: auto; font-size: 14px; }
+  nav a { color: var(--muted); white-space: nowrap; }
+
+  .hero { padding: 56px 0 40px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em; }
+  .hero .role { font-size: 18px; color: var(--accent); font-weight: 600; margin: 0 0 16px; }
+  .hero p.lead { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .btn:hover { text-decoration: none; opacity: .9; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 36px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .fact b { display: block; font-size: 22px; }
+  .fact span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 40px 0; }
+  h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+
+  .project { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 20px; }
+  .project img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  .project .body { padding: 20px; }
+  .project h3 { margin: 0 0 4px; font-size: 20px; }
+  .project .meta { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .project ul { margin: 0 0 14px; padding-left: 20px; }
+  .project li { margin-bottom: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag { background: var(--accent-soft); color: #1e40af; border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+  .shots { display: grid; grid-template-columns: 1fr; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .job { border-left: 2px solid var(--line); padding: 0 0 22px 18px; position: relative; }
+  .job::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .job h3 { margin: 0; font-size: 17px; }
+  .job .when { color: var(--muted); font-size: 14px; margin: 0 0 6px; }
+  .job p { margin: 0; font-size: 15px; }
+
+  .skills { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .skills div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .skills b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .skills span { color: var(--muted); font-size: 15px; }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); margin-top: 20px; }
+  footer h2 { margin-bottom: 10px; }
+
+  @media (min-width: 720px) {
+    .project.split { display: grid; grid-template-columns: 1.2fr 1fr; }
+    .project.split img { border-bottom: 0; border-right: 1px solid var(--line); height: 100%; object-fit: cover; object-position: left top; }
+    .shots.two { grid-template-columns: 1fr 1fr; }
+    .shots.two img + img { border-left: 1px solid var(--line); }
+    .grid2 { grid-template-columns: 1fr 1fr; }
+    .skills { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Gerald Magnata</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#ai">AI</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Gerald Magnata</h1>
+    <p class="role">Full-Stack Developer &amp; Technical Lead · Philippines (remote)</p>
+    <p class="lead">I've built production software since before the AI boom: e-commerce, POS, logistics and clinic systems. Today I lead a remote team and build AI features into real products. AI makes me faster; I still review and understand every line I ship.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn ghost" href="mailto:magnatagerald99@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/gheh0" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>6+ years</b><span>building and shipping web apps</span></div>
+      <div class="fact"><b>4 live products</b><span>built solo, design to deploy</span></div>
+      <div class="fact"><b>Tech Lead</b><span>remote, for a Norway-based company</span></div>
+      <div class="fact"><b>AI in production</b><span>Claude and OpenAI APIs</span></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <p class="sub">Live products I designed, built and run on my own. Every demo uses sample data.</p>
+
+    <article class="project">
+      <div class="shots two">
+        <img src="img/doclys-dashboard.jpg" alt="Doclys clinic dashboard with today's schedule and worklist" width="1366" height="860">
+        <img src="img/doclys-aly.jpg" alt="Aly, the Doclys AI assistant, with messages waiting for staff review" width="1366" height="860">
+      </div>
+      <div class="body">
+        <h3>Doclys: clinic management SaaS</h3>
+        <p class="meta">Sole developer · architecture, code, tests, deployment, docs</p>
+        <ul>
+          <li>Multi-tenant: one install serves many clinics with full data separation; dedicated installs pull signed updates.</li>
+          <li>Appointments, patient records, payments, packages, HMO claims, inventory, reports, a patient portal and tablet e-signatures.</li>
+          <li>Role-based permissions, audit logs, device and location checks; one login across several clinics.</li>
+          <li>"Aly", an AI assistant on the Claude API (see below), and a help handbook written for clinic staff.</li>
+        </ul>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">React + TypeScript</span><span class="tag">Inertia</span><span class="tag">Tailwind</span><span class="tag">Pest</span><span class="tag">Claude API</span></div>
+        <a href="https://doclys.net/demo" target="_blank" rel="noopener">Try the one-click demo →</a> · <a href="https://doclys.net/help" target="_blank" rel="noopener">Staff handbook</a>
+      </div>
+    </article>
+
+    <article class="project split">
+      <img src="img/sainhali-dispatch.webp" alt="Sainhali dispatch board showing vehicles and jobs for the week" width="1360" height="820" loading="lazy">
+      <div class="body">
+        <h3>Sainhali: logistics platform</h3>
+        <p class="meta">Sole developer</p>
+        <ul>
+          <li>Onboarding for providers, clients and drivers, with document clearances.</li>
+          <li>Jobs, crews, dispatch, vehicles and live GPS tracking on maps.</li>
+          <li>Billing with plans, credits and activation codes.</li>
+          <li>Mobile-first, English and Filipino, fully rebrandable from config.</li>
+        </ul>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">React + TypeScript</span><span class="tag">MariaDB</span><span class="tag">Leaflet</span><span class="tag">GPS APIs</span></div>
+        <a href="https://sainhali.ghelys.com" target="_blank" rel="noopener">Try the one-click demo →</a>
+      </div>
+    </article>
+
+    <div class="grid2">
+      <article class="card">
+        <h3>Stocklyn: retail back office and POS</h3>
+        <p>Inventory, purchasing and daily sales for real stores, plus an installable PWA till. Claude vision turns photographed supplier receipts and old POS reports into structured data. <a href="https://stocklyn.ghelys.com" target="_blank" rel="noopener">stocklyn.ghelys.com</a> (login; happy to demo on a call)</p>
+      </article>
+      <article class="card">
+        <h3>Ghelys Social: social media automation</h3>
+        <p>Scheduled Facebook and Instagram posts and reels through the Meta Graph API, with signed requests and retries that resume safely. Part of the <a href="https://ghelys.com" target="_blank" rel="noopener">Ghelys</a> platform.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2>AI I've put into production</h2>
+    <p class="sub">The model is the easy part. The work is making it safe, accurate and affordable.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Aly, a clinic assistant (Claude API)</h3>
+        <p>Writes daily briefs, drafts patient messages and proposes bookings. Patient names and IDs are swapped for tokens before anything reaches the model. Permissions are enforced in code, not in the prompt. Staff confirm every action, and each clinic has a monthly cost cap.</p>
+      </div>
+      <div class="card">
+        <h3>Receipt and report scanning (Claude vision)</h3>
+        <p>Turns photos of supplier receipts, old POS sales reports and transfer lists into clean stock entries. Every line carries a confidence level, a person approves it before it's saved, and every scan's cost is metered.</p>
+      </div>
+      <div class="card">
+        <h3>AI clinic website builder</h3>
+        <p>Clinics describe the site they want; Claude returns a page spec that my code validates like any user input and renders as fast static pages. Facts like hours and services come from records, never from the model.</p>
+      </div>
+      <div class="card">
+        <h3>Automation for support teams</h3>
+        <p>At Laivly: AI workflows for email, SMS and voice transcription with intent-based replies. For a Singapore client: AI content collection, replies and reports connected to GoHighLevel CRM.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <p class="sub">Some clients are under NDA, so they're described by role only.</p>
+    <div class="job">
+      <h3>Technical Lead (remote) · Norway-based company</h3>
+      <p class="when">Jan 2026 – present</p>
+      <p>Own technical decisions, production stability and delivery, and still build hands-on. Review merge requests, write coding standards for developers and AI coding agents, plan features as small shippable milestones, and release through staging.</p>
+    </div>
+    <div class="job">
+      <h3>Full Stack Developer (part-time) · client in Camarines Sur</h3>
+      <p class="when">Nov – Dec 2025</p>
+      <p>Online ordering with delivery management for cooperatives. Laravel, React, Firebase.</p>
+    </div>
+    <div class="job">
+      <h3>Senior Software Engineer · QNE Software Philippines</h3>
+      <p class="when">Jun – Oct 2025</p>
+      <p>Product features and 10+ custom reports, 50+ production fixes. ASP.NET Core, Angular, SQL Server.</p>
+    </div>
+    <div class="job">
+      <h3>Full Stack Developer (remote) · client in Singapore</h3>
+      <p class="when">Jan – May 2025</p>
+      <p>AI automation connected to GoHighLevel CRM. PHP, Node.js, GCP.</p>
+    </div>
+    <div class="job">
+      <h3>Implementation Specialist · Laivly (Canada, remote)</h3>
+      <p class="when">Mar 2023 – Oct 2024</p>
+      <p>AI automation workflows for email, SMS and voice. Node.js, Docker, OpenAI, Azure.</p>
+    </div>
+    <div class="job">
+      <h3>Lead Software Developer · Aorx Web Development Services</h3>
+      <p class="when">May 2020 – Feb 2023</p>
+      <p>Led builds of e-commerce, POS, logistics, property management, task management, LMS and support systems.</p>
+    </div>
+    <div class="job">
+      <h3>Intern · Pacific Blue IT</h3>
+      <p class="when">2019</p>
+      <p>Led a face-recognition attendance system (Python, OpenCV, TensorFlow) with 95% accuracy.</p>
+    </div>
+    <p class="sub" style="margin-top:8px">BS Computer Engineering, 2020 · Google Cybersecurity and Project Management certificates · Scrum Foundation</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><b>Languages</b><span>TypeScript, JavaScript, PHP, Python, C#, SQL</span></div>
+      <div><b>Frameworks</b><span>Laravel, React, Node.js, Angular, ASP.NET Core</span></div>
+      <div><b>AI</b><span>Claude and OpenAI APIs, vision, AI agents, Claude Code, prompt engineering</span></div>
+      <div><b>Data</b><span>MySQL, MariaDB, SQL Server, SQLite, MongoDB</span></div>
+      <div><b>DevOps</b><span>Git, Docker, Kubernetes, Argo CD, CI/CD, AWS, Azure, GCP</span></div>
+      <div><b>Practice</b><span>Architecture, automated testing, code review, staged releases, documentation</span></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>Let's talk</h2>
+    <p class="sub">Open to full-time and contract roles. Happy to walk you through any project on a call.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:magnatagerald99@gmail.com">magnatagerald99@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/gheh0" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
